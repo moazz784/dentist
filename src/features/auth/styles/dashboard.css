@@ -1,0 +1,56 @@
+.oh-dash { min-height: 100vh; display: grid; grid-template-columns: 200px 1fr; background: #f1f6f9; }
+.oh-side { background: var(--oh-navy); color: #cfe0ee; padding: 20px 12px; display: flex; flex-direction: column; gap: 6px; }
+.oh-side-logo { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 18px; color: #fff; font-weight: 800; font-size: 1.15rem; }
+.oh-side-logo .oh-logo-mark { width: 26px; height: 32px; }
+.oh-side nav { display: flex; flex-direction: column; gap: 4px; }
+.oh-nav {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px; border: 0; border-radius: 8px;
+  background: transparent; color: inherit; font: inherit; font-size: 0.9rem; font-weight: 600; text-align: left; cursor: pointer;
+}
+.oh-nav:hover { background: rgba(255, 255, 255, 0.08); }
+.oh-nav.is-active { background: var(--oh-bright); color: #05302c; }
+.oh-nav--out { margin-top: auto; }
+
+.oh-top { display: flex; align-items: center; gap: 18px; padding: 12px 24px; background: #fff; border-bottom: 1px solid var(--oh-line); }
+.oh-search { flex: 1; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; background: #f1f6f9; border-radius: 999px; color: var(--oh-muted); }
+.oh-search input { flex: 1; border: 0; background: transparent; font: inherit; color: var(--oh-text); outline: none; min-width: 0; }
+.oh-avatar { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--oh-teal); color: #fff; font-weight: 800; font-size: 0.85rem; flex: none; }
+.oh-avatar--sm { width: 40px; height: 40px; background: #cfe6e9; color: var(--oh-navy); }
+
+.oh-dash-body { padding: 24px; display: flex; flex-direction: column; gap: 20px; max-width: 900px; }
+.oh-welcome {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 28px;
+  border-radius: 14px; background: linear-gradient(100deg, #dff3f1, #d3e6f6);
+}
+.oh-welcome h1 { margin: 0 0 6px; font-size: 1.4rem; }
+.oh-welcome p { margin: 0; color: var(--oh-muted); }
+.oh-welcome-tooth { width: 64px; fill: none; stroke: var(--oh-teal); stroke-width: 4; flex: none; }
+.oh-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.oh-stat { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 10px; background: #fff; border: 1px solid var(--oh-line); border-radius: 14px; text-align: center; color: var(--oh-teal); }
+.oh-stat strong { font-size: 1.7rem; color: var(--oh-text); line-height: 1.1; }
+.oh-stat span { font-size: 0.8rem; color: var(--oh-muted); }
+.oh-list { background: #fff; border: 1px solid var(--oh-line); border-radius: 14px; padding: 18px 20px; }
+.oh-list h2 { margin: 0 0 12px; font-size: 1.05rem; }
+.oh-row-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #edf2f5; color: var(--oh-muted); }
+.oh-row-item > div { flex: 1; min-width: 0; }
+.oh-row-item strong { display: block; color: var(--oh-text); font-size: 0.95rem; }
+.oh-row-item small { color: var(--oh-muted); }
+.oh-pill { padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: var(--oh-mint); color: #0b6b4f; }
+.oh-pill--pending { background: #fff1d6; color: #8a5a00; }
+
+@media (max-width: 860px) {
+  .oh-dash { grid-template-columns: 64px 1fr; }
+  .oh-side-logo span, .oh-nav span { display: none; }
+  .oh-nav { justify-content: center; padding: 12px 0; }
+  .oh-stats { grid-template-columns: 1fr; }
+  .oh-dash-body { padding: 16px; }
+}
+
+/* ---- polish ---- */
+.oh-stat, .oh-list, .oh-top { box-shadow: 0 12px 30px -22px rgba(6, 31, 69, 0.45); }
+.oh-stat-ico { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 4px; border-radius: 14px; background: var(--oh-mint); color: var(--oh-teal); }
+.oh-welcome { position: relative; overflow: hidden; background: linear-gradient(110deg, #d9f3ee 0%, #cfe3f7 100%); }
+.oh-welcome::after { content: ""; position: absolute; right: -40px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.7), transparent 70%); }
+.oh-welcome-tooth { position: relative; z-index: 1; width: 78px; }
+.oh-side { background: linear-gradient(180deg, #061f45 0%, #0a3358 100%); }
+.oh-nav.is-active { box-shadow: 0 10px 22px -12px rgba(28, 194, 173, 0.9); }

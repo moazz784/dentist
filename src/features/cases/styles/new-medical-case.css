@@ -1,0 +1,90 @@
+.oh-dash--case .oh-dash-body { max-width: 1180px; }
+.case-workflow { display: flex; flex-direction: column; gap: 18px; min-width: 0; animation: dental-rise 0.35s ease both; }
+.case-page-heading h2 { margin: 4px 0 6px; color: #10233f; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+.case-page-heading p { max-width: 70ch; margin: 0; color: #52677e; line-height: 1.55; }
+.case-stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px; border: 1px solid #e4ebf1; border-radius: 15px; background: #fff; }
+.case-step {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 48px;
+  padding: 6px 9px; border: 0; border-radius: 10px; background: transparent; color: #52677e;
+  font: inherit; font-size: 0.86rem; font-weight: 750; cursor: pointer; transition: background 150ms ease, color 150ms ease;
+}
+.case-step:disabled { cursor: not-allowed; opacity: 0.62; }
+.case-step:not(:disabled):hover { background: #f3f7fb; }
+.case-step.is-active { background: #e8f8f6; color: #087f83; }
+.case-step.is-complete { color: #073b63; }
+.case-step-number { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border: 1px solid #c8d7e2; border-radius: 50%; background: #fff; color: #52677e; font-size: 0.8rem; }
+.case-step.is-active .case-step-number { border-color: #087f83; background: #087f83; color: #fff; }
+.case-step.is-complete .case-step-number { border-color: #43d5cf; background: #43d5cf; color: #073b63; }
+.case-form-card { min-width: 0; padding: clamp(16px, 3vw, 28px); border: 1px solid #e4ebf1; border-radius: 18px; background: #fff; box-shadow: 0 12px 32px -25px rgba(7, 59, 99, 0.55); }
+.case-step-panel[hidden] { display: none !important; }
+.case-step-panel:not([hidden]) { display: flex; flex-direction: column; gap: 15px; min-width: 0; }
+.case-section-heading { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 4px; }
+.case-section-icon { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 13px; background: #e7f8f6; color: #087f83; }
+.case-section-heading h3 { margin: 1px 0 4px; color: #10233f; font-size: 1.1rem; }
+.case-section-heading p { margin: 0; color: #52677e; font-size: 0.9rem; line-height: 1.5; }
+.case-step-panel .oh-field { width: min(100%, 700px); margin-bottom: 0; }
+.case-step-panel .oh-field input { border-color: #dce6ee; background: #f3f7fb; }
+.case-step-panel .oh-field input:focus { border-color: #087f83; background: #fff; }
+.case-textarea-field { display: flex; flex-direction: column; gap: 7px; width: min(100%, 850px); color: #10233f; font-size: 0.92rem; font-weight: 700; }
+.case-textarea-field > label span { color: #087f83; }
+.case-textarea-field textarea {
+  width: 100%; min-height: 155px; resize: vertical; padding: 13px 15px; border: 1px solid #dce6ee; border-radius: 13px;
+  background: #f3f7fb; color: #10233f; font: inherit; font-size: 0.95rem; line-height: 1.55;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+.case-textarea-field textarea::placeholder { color: #6a7c8f; }
+.case-textarea-field textarea:focus { border-color: #087f83; background: #fff; box-shadow: 0 0 0 4px rgba(8, 127, 131, 0.14); outline: none; }
+.case-textarea-field.has-error textarea { border-color: #b42318; background: #fff; }
+.case-field-error { margin: 0 0 0 4px; color: #b42318; font-size: 0.84rem; font-weight: 650; }
+.case-step-panel .dental-upload-grid { align-items: start; }
+.case-step-panel .dental-upload-card { padding: 16px; }
+.case-step-panel .dental-selected-heading { justify-content: flex-start; }
+.case-review-card { min-width: 0; padding: 16px; border: 1px solid #e4ebf1; border-radius: 13px; background: #f9fbfd; }
+.case-review-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.case-review-card h3 { margin: 0; color: #073b63; font-size: 0.97rem; }
+.case-review-card h4 { margin: 8px 0 5px; color: #10233f; font-size: 1rem; }
+.case-review-card p { margin: 0; color: #52677e; line-height: 1.55; overflow-wrap: anywhere; }
+.case-review-card .case-review-description { white-space: pre-wrap; }
+.case-text-button { padding: 6px 9px; border: 0; border-radius: 8px; background: #e8f8f6; color: #087f83; font: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+.case-text-button:hover { background: #d4f1ef; }
+.case-review-attachments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.case-review-files { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+.case-review-files li { display: flex; align-items: center; gap: 8px; width: min(100%, 260px); min-width: 0; padding: 7px; border: 1px solid #e4ebf1; border-radius: 10px; background: #fff; }
+.case-review-files li > span { overflow: hidden; color: #10233f; font-size: 0.81rem; text-overflow: ellipsis; white-space: nowrap; }
+.case-review-preview { display: grid; place-items: center; flex: none; width: 44px; height: 44px; overflow: hidden; padding: 0; border: 0; border-radius: 8px; background: #e7f8f6; color: #087f83; cursor: pointer; }
+.case-review-preview img { width: 100%; height: 100%; object-fit: cover; }
+.case-review-preview:disabled { cursor: not-allowed; opacity: 0.65; }
+.case-review-empty { margin-top: 10px !important; font-size: 0.86rem; }
+.case-form-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 18px; border-top: 1px solid #e4ebf1; }
+.case-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 19px;
+  border: 1px solid transparent; border-radius: 12px; font: inherit; font-size: 0.94rem; font-weight: 800; cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+.case-button:hover:not(:disabled) { transform: translateY(-1px); }
+.case-button:disabled { cursor: not-allowed; opacity: 0.6; }
+.case-button--primary { background: #087f83; color: #fff; box-shadow: 0 9px 20px -14px rgba(8, 127, 131, 0.9); }
+.case-button--primary:hover:not(:disabled) { background: #06696d; }
+.case-button--secondary { border-color: #dce6ee; background: #fff; color: #073b63; }
+.case-button--secondary:hover:not(:disabled) { background: #f3f7fb; }
+.case-api-note { margin: 0; padding: 13px 16px; border: 1px solid #cce8e7; border-radius: 12px; background: #eaf8f7; color: #245b63; font-size: 0.9rem; line-height: 1.5; }
+.case-workflow > .oh-alert { margin: 0; }
+
+@media (max-width: 760px) {
+  .case-review-attachments { grid-template-columns: 1fr; }
+  .case-step { flex-direction: column; gap: 4px; min-height: 62px; padding: 5px 3px; font-size: 0.76rem; }
+}
+@media (max-width: 480px) {
+  .oh-dash--case .oh-dash-body { padding: 15px; }
+  .case-workflow { gap: 14px; }
+  .case-stepper { gap: 3px; padding: 5px; }
+  .case-step { font-size: 0.68rem; }
+  .case-step-number { width: 25px; height: 25px; }
+  .case-form-navigation { gap: 8px; }
+  .case-button { min-height: 48px; padding: 0 13px; font-size: 0.88rem; }
+  .case-review-files li { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-workflow { animation: none; }
+  .case-step, .case-textarea-field textarea, .case-button { transition: none; }
+}

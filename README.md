@@ -1,0 +1,138 @@
+# OrthoHow-Web — Auth (Register / Login / Forgot Password)
+
+الموديول ده فيه شاشات تسجيل الدخول والتسجيل العادي واسترجاع كلمة المرور. الحسابات المهنية القديمة (الدكتور والاستشاري) تقدر تسجل دخولها برضه.
+الكود متعمل كـ **Feature مستقل** جوه `src/features/auth` عشان ميكسرش أي حاجة في باقي المشروع.
+
+> التصميم مطابق للـ Mockup: Login / Register / Forgot Password + داشبورد الدكتور والاستشاري (بيانات الداشبورد Sample مؤقتة).
+>
+> ملحوظة: المشروع ده مبني على React 18 + Vite + React Router v6 + Axios. لو `orthohow-web` بيستخدم Stack مختلف (Next.js / TypeScript / Redux) قولي وأعدّله.
+
+## اللي جوه الملف
+
+```
+src/features/auth/        <- كل شغل الـ Auth (ملفات جديدة بس)
+  api/                      endpoints + axios client + mock backend
+  components/               TextField, Alert, AuthLayout, ProtectedRoute, GuestRoute ...
+  context/AuthContext.jsx   الـ session (login / register / logout / restore)
+  pages/                    Login, Register, ForgotPassword, ResetPassword
+  utils/                    validators, errors, roles, strings (كل النصوص)
+  styles/auth.css           كل الـ CSS بـ prefix  .oh-  (مفيش تعارض)
+  __tests__/                Unit tests
+src/routes/authRoutes.jsx   buildAuthRoutes()  <- بتضيف كل الـ routes
+src/App.jsx, src/main.jsx   مجرد Demo — متنسخهمش فوق ملفاتكم
+docs/BACKEND_REQUIREMENTS.md  اللي مطلوب من فريق الـ Backend
+```
+
+### Dental images & X-rays
+
+The authenticated `/dental-images` page is linked from the dashboard navigation. It supports local
+JPG, PNG, and WebP selection, validation, previews, and removal. The project currently has no
+backend upload endpoint or multipart contract; upload requests remain disabled until those details
+are supplied. See [docs/DENTAL_UPLOAD_BACKEND_REQUIREMENTS.md](./docs/DENTAL_UPLOAD_BACKEND_REQUIREMENTS.md).
+The backend-provided per-file limit can be set with `VITE_DENTAL_UPLOAD_MAX_FILE_SIZE_MB`.
+
+### New medical case
+
+Doctor and consultant accounts can open `/new-case` from the dashboard. The page keeps the patient
+name, case title, description, and Day 4 image/X-ray selections in a four-step draft and provides a
+review step before submission. The frontend repository has no case-creation API contract, so the
+page does not send data or show simulated success. See
+[docs/MEDICAL_CASE_BACKEND_REQUIREMENTS.md](./docs/MEDICAL_CASE_BACKEND_REQUIREMENTS.md) before
+connecting it to a backend.
+
+Dashboard navigation links for appointments, patients, consultations, articles, and experts open
+searchable sample views. Profile and settings pages are also available; profile editing and account
+settings persistence require backend APIs that are not present in this frontend repository.
+
+## دمج الشغل جوه repo `orthohow-web`
+
+```bash
+git checkout -b feature/auth-doctor-consultant
+
+# 1) انسخ المجلدين دول (جداد، مش هيكتبوا فوق حاجة):
+#    src/features/auth   و   src/routes/authRoutes.jsx
+# 2) لو مش موجودين عندكم:
+npm i axios react-router-dom
+# 3) ضيف المتغيرات في .env  (شوف .env.example)
+```
+
+بعدين في الـ entry والـ router الحاليين:
+
+```jsx
+// main.jsx
+import { AuthProvider } from "./features/auth/context/AuthContext";
+<BrowserRouter><AuthProvider><App /></AuthProvider></BrowserRouter>
+
+// App.jsx — جوه <Routes>
+import { buildAuthRoutes } from "./routes/authRoutes";
+<Routes>
+  {buildAuthRoutes({ userHome: <AccountApp />, doctorHome: <DoctorApp />, consultantHome: <ConsultantApp /> })}
+  {/* باقي routes بتاعتكم */}
+</Routes>
+```
+
+- بعد الدخول: **User → `/account`**، و **Doctor → `/doctor`**، و **Consultant → `/consultant`** (غيّر المسارات من `utils/roles.js` → `ROLE_HOME`).
+- لو عندكم route fallback `*` خاص بيكم، شيل الـ `fallback` من `authRoutes.jsx`.
+- مسارات الـ API كلها في `api/endpoints.js`.
+
+## التشغيل والتجربة
+
+```bash
+npm install
+cp .env.example .env
+npm run dev          # http://localhost:5173
+npm test             # Unit tests
+npm run build
+```
+
+### تجربة من غير Backend (Mock)
+حط `VITE_USE_MOCK=true` في `.env` وشغّل `npm run dev`. الإيميلات دي بتعمل كل حالة:
+
+| الحالة | اعمل إيه | النتيجة المتوقعة |
+|---|---|---|
+| دخول دكتور | `doctor@orthohow.test` / `Passw0rd1` | يروح `/doctor` |
+| دخول استشاري | `consultant@orthohow.test` / `Passw0rd1` | يروح `/consultant` |
+| باسورد غلط | أي إيميل صح + باسورد غلط | "Email or password is incorrect." |
+| حقول فاضية / إيميل غلط | Submit فاضي | رسالة تحت كل حقل + فوكس على أول خطأ |
+| حساب في انتظار الموافقة | `pending@x.com` | رسالة الموافقة |
+| حساب مقفول | `locked@x.com` | رسالة القفل |
+| كتير محاولات | `ratelimit@x.com` | "Too many attempts…" |
+| السيرفر وقع | `server@x.com` | رسالة خطأ السيرفر |
+| مفيش إنترنت | `offline@x.com` | "Can't reach the server…" |
+| نوع حساب مش مدعوم | `unknownrole@x.com` | رسالة Unsupported + مفيش دخول |
+| تسجيل حساب عادي | بيانات صح | يدخل `/account` علطول |
+| تسجيل دخول دكتور/استشاري قديم | `doctor@orthohow.test` أو `consultant@orthohow.test` / `Passw0rd1` | يروح لصفحة الحساب حسب الدور الراجع من الـAPI |
+| إيميل متكرر | سجّل بـ `doctor@orthohow.test` | خطأ تحت حقل Email |
+| Forgot password | أي إيميل صح | رسالة نجاح (وفي الـ Console لينك الـ reset) |
+| Reset ناجح | `/reset-password?token=valid-token` | يرجع Login برسالة نجاح |
+| Reset لينك منتهي | `/reset-password?token=expired` | رسالة "invalid or expired" + لينك لطلب جديد |
+| Reset من غير token | `/reset-password` | رسالة لينك ناقص |
+| حماية الصفحات | افتح `/doctor` وانت مش داخل | يحوّلك `/login` |
+| Role غلط | دكتور يفتح `/consultant` | يرجعه `/doctor` |
+| Refresh | Refresh وانت داخل | الـ session بترجع |
+
+### تجربة مع الـ Backend الحقيقي
+`VITE_USE_MOCK=false` + `VITE_PROXY_TARGET=<رابط الـ API>` وكرر الجدول فوق. الـ Endpoints والـ error format المتوقعين في `docs/BACKEND_REQUIREMENTS.md`.
+
+## رفع الشغل وعمل Pull Request
+
+```bash
+git add src/features/auth src/routes/authRoutes.jsx .env.example
+git commit -m "feat(auth): register, login and password recovery for doctor/consultant"
+git push -u origin feature/auth-doctor-consultant
+# افتح PR على GitHub باتجاه الـ branch الرئيسي، وانسخ الـ Checklist اللي تحت في وصف الـ PR
+```
+
+**PR Checklist**
+- [ ] Register (حساب عادي) / Login / Forgot / Reset شغالين
+- [ ] كل حالات الأخطاء اتجربت (الجدول فوق)
+- [ ] التوجيه حسب الـ role
+- [ ] `npm test` و `npm run build` ناجحين
+- [ ] مفيش تعديل على ملفات موجودة غير `main.jsx` / `App.jsx` (إضافة Provider + Routes)
+- [ ] تم إرسال `docs/BACKEND_REQUIREMENTS.md` لفريق الـ Backend
+
+## ملاحظات
+- النصوص كلها في `utils/strings.js` (إنجليزي حاليًا) — سهل تتحول عربي.
+- الـ token متخزن في `localStorage`. الأفضل أمنيًا httpOnly cookie لو الـ Backend يدعمها.
+- Forgot Password بيعرض نفس رسالة النجاح حتى لو الإيميل مش مسجل (عشان منكشفش مين مسجل).
+- الخط بيتغير بسهولة: عرّف `--oh-font` على `.oh-auth`.

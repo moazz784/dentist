@@ -1,0 +1,39 @@
+.oh-language-button {
+  min-height: 36px; padding: 0 11px; border: 1px solid #d5e0e6; border-radius: 10px;
+  background: #fff; color: #087f83; font: inherit; font-size: 0.82rem; font-weight: 800;
+  cursor: pointer; white-space: nowrap; transition: background 150ms ease, border-color 150ms ease;
+}
+.oh-language-button:hover { border-color: #087f83; background: #e8f8f6; }
+.oh-language-button:focus-visible { outline: 3px solid #43d5cf; outline-offset: 2px; }
+.oh-top .oh-language-button { min-height: 34px; }
+.oh-auth-tools { display: flex; align-items: center; justify-content: space-between; min-height: 36px; margin-bottom: 12px; }
+.oh-auth-tools .oh-back { margin-bottom: 0; }
+
+[dir="rtl"] body { font-family: var(--oh-font, "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif); }
+[dir="rtl"] .oh-brand { padding-right: 52px; padding-left: 72px; }
+[dir="rtl"] .oh-dash .oh-nav { text-align: right; }
+[dir="rtl"] .oh-dash .oh-row-item { text-align: right; }
+[dir="rtl"] .oh-dash .oh-search { direction: rtl; }
+[dir="rtl"] .oh-auth .oh-main { margin-left: 0; margin-right: -56px; border-radius: 0 56px 56px 0; }
+[dir="rtl"] .oh-auth .oh-main::before { right: auto; left: -140px; }
+[dir="rtl"] .oh-auth .oh-watermark { right: auto; left: 36px; }
+[dir="rtl"] .oh-auth .oh-stage { right: auto; left: clamp(16px, 5%, 72px); }
+[dir="rtl"] .oh-auth .oh-float--a { left: auto; right: -22%; }
+[dir="rtl"] .oh-auth .oh-float--b { right: auto; left: -16%; }
+[dir="rtl"] .oh-auth .oh-float--c { left: auto; right: -10%; }
+[dir="rtl"] .oh-auth .oh-input-icon { left: auto; right: 16px; }
+[dir="rtl"] .oh-auth .oh-field input { padding: 0 46px 0 14px; }
+[dir="rtl"] .oh-auth .oh-field input[type="password"],
+[dir="rtl"] .oh-auth .oh-field input[type="text"][name$="assword"] { padding-left: 50px; }
+[dir="rtl"] .oh-auth .oh-toggle { right: auto; left: 8px; }
+[dir="rtl"] .oh-auth .oh-watermark { transform: scaleX(-1); }
+[dir="rtl"] .oh-directional-icon { transform: scaleX(-1); }
+[dir="rtl"] .oh-dash--dental .dental-file-guidance { direction: rtl; }
+[dir="rtl"] .oh-dash--dental .dental-dropzone,
+[dir="rtl"] .oh-dash--case .case-stepper,
+[dir="rtl"] .oh-dash--case .case-form-navigation { direction: rtl; }
+
+@media (max-width: 860px) {
+  [dir="rtl"] .oh-auth .oh-main { margin: -24px 0 0; border-radius: 28px 28px 0 0; }
+  [dir="rtl"] .oh-brand { padding: 20px 24px 40px; }
+}

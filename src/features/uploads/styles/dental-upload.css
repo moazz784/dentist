@@ -1,0 +1,124 @@
+.oh-dash--dental {
+  --oh-navy: #073b63;
+  --oh-teal: #087f83;
+  --oh-teal-strong: #06696d;
+  --oh-bright: #43d5cf;
+  --oh-mint: #e8f8f6;
+  --oh-text: #10233f;
+  --oh-muted: #52677e;
+  --oh-line: #dce6ee;
+  background: #f3f7fb;
+  color: #10233f;
+}
+.oh-dash--dental .oh-dash-main { min-width: 0; }
+.oh-dash--dental .oh-dash-body { width: 100%; max-width: 1180px; }
+.oh-dash--dental .oh-side { background: #073b63; }
+.oh-dash--dental .oh-nav.is-active { color: #10233f; background: #43d5cf; }
+.oh-dash--dental .oh-nav { text-decoration: none; }
+.oh-dash--dental .oh-nav:focus-visible,
+.dental-upload-page :is(button, input):focus-visible,
+.dental-preview-modal button:focus-visible {
+  outline: 3px solid #087f83;
+  outline-offset: 3px;
+}
+
+.dental-upload-page { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.dental-page-heading h2 { margin: 4px 0 6px; color: #10233f; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.2; }
+.dental-page-heading p { margin: 0; color: #52677e; line-height: 1.55; }
+.dental-eyebrow { color: #087f83; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; }
+.dental-config-note, .dental-api-note {
+  margin: 0; padding: 13px 16px; border: 1px solid #cce8e7; border-radius: 12px;
+  background: #eaf8f7; color: #245b63; font-size: 0.9rem; line-height: 1.5;
+}
+.dental-config-note code { overflow-wrap: anywhere; font-weight: 700; }
+.dental-upload-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.dental-upload-card {
+  min-width: 0; padding: 20px; border: 1px solid #e4ebf1; border-radius: 18px; background: #fff;
+  box-shadow: 0 12px 32px -25px rgba(7, 59, 99, 0.55);
+  animation: dental-rise 0.42s ease both;
+}
+.dental-upload-card:nth-child(2) { animation-delay: 80ms; }
+.dental-upload-card-header { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 18px; }
+.dental-section-icon, .dental-dropzone-icon {
+  display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 14px;
+  background: #e7f8f6; color: #087f83;
+}
+.dental-upload-card-header h3 { margin: 2px 0 5px; color: #10233f; font-size: 1.12rem; }
+.dental-upload-card-header p { margin: 0; color: #52677e; font-size: 0.9rem; line-height: 1.45; }
+.dental-dropzone {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 16px;
+  border: 1.5px dashed #9fc9cc; border-radius: 15px; background: #f7fbfc; color: #52677e;
+  text-align: center; transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.dental-dropzone.is-dragging { transform: translateY(-2px); border-color: #087f83; background: #eaf8f7; }
+.dental-dropzone strong { color: #10233f; font-size: 0.98rem; }
+.dental-dropzone > span:not(.dental-dropzone-icon) { font-size: 0.87rem; }
+.dental-dropzone-icon { width: 42px; height: 42px; margin-bottom: 3px; border-radius: 50%; }
+.dental-visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.dental-button {
+  min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 0 17px; border: 1px solid transparent; border-radius: 11px; font: inherit; font-size: 0.9rem;
+  font-weight: 800; cursor: pointer; transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.dental-button:hover:not(:disabled) { transform: translateY(-1px); }
+.dental-button:disabled { opacity: 0.65; cursor: not-allowed; }
+.dental-button--secondary { border-color: #087f83; background: #fff; color: #087f83; }
+.dental-button--secondary:hover:not(:disabled) { background: #eaf8f7; }
+.dental-button--primary { background: #087f83; color: #fff; box-shadow: 0 8px 18px -12px rgba(8, 127, 131, 0.9); }
+.dental-button--primary:hover:not(:disabled) { background: #06696d; box-shadow: 0 10px 20px -12px rgba(8, 127, 131, 0.95); }
+.dental-file-guidance { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 12px; margin: 10px 2px 0; color: #52677e; font-size: 0.76rem; }
+.dental-validation { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #fff0ef; color: #8e2c29; font-size: 0.84rem; }
+.dental-validation p { margin: 0; line-height: 1.5; }
+.dental-validation p + p { margin-top: 4px; }
+.dental-upload-card .oh-alert { margin-top: 12px; margin-bottom: 0; }
+.dental-progress { display: flex; flex-direction: column; gap: 7px; margin-top: 13px; color: #087f83; font-size: 0.86rem; font-weight: 700; }
+.dental-progress progress { width: 100%; height: 7px; accent-color: #087f83; }
+.dental-selected-files { margin-top: 19px; }
+.dental-selected-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+.dental-selected-heading h4 { margin: 0; color: #10233f; font-size: 0.94rem; }
+.dental-selected-heading h4 span { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: 5px; padding: 0 5px; border-radius: 20px; background: #e7f8f6; color: #087f83; font-size: 0.76rem; }
+.dental-file-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.dental-file-item { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 8px; border: 1px solid #e7edf2; border-radius: 12px; background: #fff; }
+.dental-file-preview { display: grid; place-items: center; flex: none; width: 48px; height: 48px; overflow: hidden; padding: 0; border: 0; border-radius: 9px; background: #edf5f8; color: #087f83; cursor: pointer; }
+.dental-file-preview img { width: 100%; height: 100%; object-fit: cover; }
+.dental-file-meta { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
+.dental-file-meta strong { overflow: hidden; color: #10233f; font-size: 0.84rem; text-overflow: ellipsis; white-space: nowrap; }
+.dental-file-meta span { color: #52677e; font-size: 0.76rem; }
+.dental-icon-button { display: grid; place-items: center; flex: none; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: #52677e; cursor: pointer; }
+.dental-icon-button:hover:not(:disabled) { background: #eaf8f7; color: #087f83; }
+.dental-icon-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.dental-remove-button:hover:not(:disabled) { background: #fff0ef; color: #a13532; }
+
+.dental-preview-backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 22px; background: rgba(7, 28, 48, 0.76); animation: dental-fade 140ms ease both; }
+.dental-preview-modal { width: min(100%, 980px); max-height: min(90vh, 900px); display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: #fff; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.3); }
+.dental-preview-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #e4ebf1; }
+.dental-preview-header h2 { margin: 0 0 3px; color: #10233f; font-size: 1rem; }
+.dental-preview-header p { max-width: min(70vw, 700px); margin: 0; overflow: hidden; color: #52677e; font-size: 0.83rem; text-overflow: ellipsis; white-space: nowrap; }
+.dental-preview-modal > img { display: block; width: 100%; max-height: calc(90vh - 78px); object-fit: contain; background: #10233f; }
+
+@keyframes dental-rise { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dental-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 760px) {
+  .dental-upload-grid { grid-template-columns: 1fr; }
+  .oh-dash--dental .oh-dash-body { padding: 17px; }
+}
+@media (max-width: 480px) {
+  .oh-dash--dental { grid-template-columns: 54px minmax(0, 1fr); }
+  .oh-dash--dental .oh-top { gap: 10px; padding: 10px 14px; }
+  .oh-dash--dental .oh-top-bell { display: none; }
+  .oh-dash--dental .oh-search { min-width: 0; padding: 0 10px; }
+  .dental-upload-card { padding: 15px; border-radius: 15px; }
+  .dental-dropzone { padding: 20px 11px; }
+  .dental-file-guidance { flex-direction: column; }
+  .dental-selected-heading { align-items: flex-start; flex-direction: column; }
+  .dental-selected-heading .dental-button { width: 100%; }
+  .dental-preview-backdrop { padding: 10px; }
+  .dental-preview-modal { border-radius: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dental-upload-card, .dental-preview-backdrop { animation: none; }
+  .dental-dropzone, .dental-button { transition: none; }
+}
