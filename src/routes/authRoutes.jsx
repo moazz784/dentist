@@ -3,6 +3,7 @@ import LoginPage from "../features/auth/pages/LoginPage";
 import RegisterPage from "../features/auth/pages/RegisterPage";
 import ForgotPasswordPage from "../features/auth/pages/ForgotPasswordPage";
 import ResetPasswordPage from "../features/auth/pages/ResetPasswordPage";
+import HomePage from "../features/auth/pages/HomePage";
 import GuestRoute from "../features/auth/components/GuestRoute";
 import ProtectedRoute from "../features/auth/components/ProtectedRoute";
 import UserHome from "../features/auth/pages/UserHome";
@@ -48,6 +49,7 @@ export function buildAuthRoutes({
       element={<ProtectedRoute roles={[ROLES.DOCTOR]}>{doctorHome}</ProtectedRoute>} />,
     <Route key="consultant" path={`${ROLE_HOME[ROLES.CONSULTANT]}/*`}
       element={<ProtectedRoute roles={[ROLES.CONSULTANT]}>{consultantHome}</ProtectedRoute>} />,
-    <Route key="fallback" path="*" element={<Navigate to="/login" replace />} />,
+    <Route key="home" path="/" element={<HomePage />} />,
+    <Route key="fallback" path="*" element={<Navigate to="/" replace />} />,
   ];
 }

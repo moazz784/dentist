@@ -7,6 +7,12 @@ describe("translate", () => {
     expect(translate("Dashboard", "en")).toBe("Dashboard");
   });
 
+  it("translates landing navigation and calls to action", () => {
+    expect(translate("Blogs", "ar")).toBe("المقالات");
+    expect(translate("Create your account", "ar")).toBe("أنشئ حسابك");
+    expect(translate("Courses are coming soon.", "ar")).toBe("الدورات التعليمية قادمة قريبًا.");
+  });
+
   it("translates validation text with a dynamic field label", () => {
     expect(translate("Email Address is required.", "ar")).toBe("البريد الإلكتروني مطلوب.");
   });

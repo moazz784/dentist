@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Icon from "./Icon";
 import { Tooth } from "./Tooth";
 import { useAuth } from "../hooks/useAuth";
@@ -34,30 +35,36 @@ const initials = (n = "") => n.replace(/^Dr\.?\s*/i, "").split(/\s+/).map((w) =>
 export default function DashboardView({ role, tagline, stats = [], listTitle, rows = [], children, className = "" }) {
   const { user, logout } = useAuth();
   const { t } = useLanguage();
+  const [navigationOpen, setNavigationOpen] = useState(false);
+  const closeNavigation = () => setNavigationOpen(false);
   return (
-    <div className={`oh-dash${className ? ` ${className}` : ""}`}>
+    <div className={`oh-dash${className ? ` ${className}` : ""}${navigationOpen ? " oh-dash--nav-open" : ""}`}>
+      {navigationOpen && <button type="button" className="oh-nav-backdrop" onClick={closeNavigation} aria-label={t("Close navigation")} />}
       <aside className="oh-side">
         <div className="oh-side-logo"><Tooth className="oh-logo-mark" /><span>{S.brand.name}</span></div>
-        <nav aria-label={t("Main")}>
+        <nav id="oh-dash-nav" aria-label={t("Main")}>
           {NAV[role].map(([icon, label, to]) => (
-            <NavLink key={label} to={to} end={to === ROLE_HOME[role]} aria-label={t(label)} className={({ isActive }) => `oh-nav${isActive ? " is-active" : ""}`}>
-            <Icon name={icon} /><span>{t(label)}</span>
+            <NavLink key={label} to={to} end={to === ROLE_HOME[role]} aria-label={t(label)} title={t(label)} onClick={closeNavigation} className={({ isActive }) => `oh-nav${isActive ? " is-active" : ""}`}>
+              <Icon name={icon} /><span>{t(label)}</span>
             </NavLink>
           ))}
-          <NavLink to="/dental-images" end aria-label={t("Dental Images & X-rays")} className={({ isActive }) => `oh-nav${isActive ? " is-active" : ""}`}>
+          <NavLink to="/dental-images" end aria-label={t("Dental Images & X-rays")} title={t("Dental Images & X-rays")} onClick={closeNavigation} className={({ isActive }) => `oh-nav${isActive ? " is-active" : ""}`}>
             <Icon name="image" /><span>{t("Dental Images & X-rays")}</span>
           </NavLink>
           {[ROLES.DOCTOR, ROLES.CONSULTANT].includes(role) && (
-            <NavLink to="/new-case" end aria-label={t("New medical case")} className={({ isActive }) => `oh-nav${isActive ? " is-active" : ""}`}>
+            <NavLink to="/new-case" end aria-label={t("New medical case")} title={t("New medical case")} onClick={closeNavigation} className={({ isActive }) => `oh-nav${isActive ? " is-active" : ""}`}>
               <Icon name="file" /><span>{t("New medical case")}</span>
             </NavLink>
           )}
         </nav>
-        <button type="button" className="oh-nav oh-nav--out" onClick={logout}><Icon name="logout" /><span>{t(S.home.logout)}</span></button>
+        <button type="button" className="oh-nav oh-nav--out" title={t(S.home.logout)} onClick={() => { closeNavigation(); logout(); }}><Icon name="logout" /><span>{t(S.home.logout)}</span></button>
       </aside>
       <div className="oh-dash-main">
         <header className="oh-top">
-          <Icon name="menu" />
+          <button type="button" className="oh-menu-toggle" onClick={() => setNavigationOpen((open) => !open)}
+            aria-label={t(navigationOpen ? "Close navigation" : "Open navigation")} aria-controls="oh-dash-nav" aria-expanded={navigationOpen}>
+            <Icon name={navigationOpen ? "close" : "menu"} />
+          </button>
           <label className="oh-search"><Icon name="search" size={18} /><input placeholder={t("Search...")} aria-label={t("Search...")} /></label>
           <Icon name="bell" className="oh-top-bell" />
           <LanguageSwitcher />
