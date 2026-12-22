@@ -1,7 +1,13 @@
 .oh-dash--case .oh-dash-body { max-width: 1180px; }
 .case-workflow { display: flex; flex-direction: column; gap: 18px; min-width: 0; animation: dental-rise 0.35s ease both; }
+.case-page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
 .case-page-heading h2 { margin: 4px 0 6px; color: #10233f; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
 .case-page-heading p { max-width: 70ch; margin: 0; color: #52677e; line-height: 1.55; }
+.case-local-id { display: flex; flex: none; flex-direction: column; gap: 4px; max-width: min(320px, 42%); text-align: end; }
+.case-local-id > span { color: #52677e; font-size: .75rem; font-weight: 800; }
+.case-local-id code { overflow-wrap: anywhere; color: #073b63; font-size: .78rem; }
+.case-local-id small { color: #087f83; font-size: .75rem; font-weight: 700; }
+.case-local-note { padding: 11px 14px; border: 1px solid #d2e8e9; border-radius: 11px; background: #f0f9f8; color: #3a6470; font-size: .84rem; line-height: 1.5; }
 .case-stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px; border: 1px solid #e4ebf1; border-radius: 15px; background: #fff; }
 .case-step {
   display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 48px;
@@ -27,6 +33,7 @@
 .case-step-panel .oh-field input:focus { border-color: #087f83; background: #fff; }
 .case-textarea-field { display: flex; flex-direction: column; gap: 7px; width: min(100%, 850px); color: #10233f; font-size: 0.92rem; font-weight: 700; }
 .case-textarea-field > label span { color: #087f83; }
+.case-textarea-field .case-optional-label { color: #52677e; font-size: .8rem; font-weight: 500; }
 .case-textarea-field textarea {
   width: 100%; min-height: 155px; resize: vertical; padding: 13px 15px; border: 1px solid #dce6ee; border-radius: 13px;
   background: #f3f7fb; color: #10233f; font: inherit; font-size: 0.95rem; line-height: 1.55;
@@ -56,6 +63,7 @@
 .case-review-preview:disabled { cursor: not-allowed; opacity: 0.65; }
 .case-review-empty { margin-top: 10px !important; font-size: 0.86rem; }
 .case-form-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 18px; border-top: 1px solid #e4ebf1; }
+.case-review-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
 .case-button {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 19px;
   border: 1px solid transparent; border-radius: 12px; font: inherit; font-size: 0.94rem; font-weight: 800; cursor: pointer;
@@ -76,12 +84,15 @@
 }
 @media (max-width: 480px) {
   .oh-dash--case .oh-dash-body { padding: 15px; }
+  .case-page-heading { flex-direction: column; }
+  .case-local-id { max-width: 100%; text-align: start; }
   .case-workflow { gap: 14px; }
   .case-stepper { gap: 3px; padding: 5px; }
   .case-step { font-size: 0.68rem; }
   .case-step-number { width: 25px; height: 25px; }
-  .case-form-navigation { gap: 8px; }
+  .case-form-navigation { align-items: stretch; gap: 8px; }
   .case-button { min-height: 48px; padding: 0 13px; font-size: 0.88rem; }
+  .case-review-actions { flex: 1; align-items: stretch; flex-direction: column; }
   .case-review-files li { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {

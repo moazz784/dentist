@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Tooth } from "../components/Tooth";
 import { useLanguage } from "../../../i18n/LanguageContext";
 import LanguageSwitcher from "../../../i18n/LanguageSwitcher";
+import ThemeSwitcher from "../../../i18n/ThemeSwitcher";
 import "../styles/home.css";
 
 const STEPS = [
@@ -47,10 +48,14 @@ export default function HomePage() {
           <nav id="oh-home-navigation" className={`oh-home-nav${menuOpen ? " is-open" : ""}`} aria-label={t("Main")}>
             <div className="oh-home-nav-links">
               <a href="#home" onClick={closeMenu}>{t("Home")}</a>
+              <a href="#services" onClick={closeMenu}>{t("Services")}</a>
               <a href="#blogs" onClick={closeMenu}>{t("Blogs")}</a>
               <a href="#courses" onClick={closeMenu}>{t("Courses")}</a>
-              <a href="#aboutUs" onClick={closeMenu}>{t("About Us")}</a>
+              <a href="#founder" onClick={closeMenu}>{t("About Founder")}</a>
               <a href="#howItWorks" onClick={closeMenu}>{t("How It Works")}</a>
+              <a href="#faq" onClick={closeMenu}>{t("FAQ")}</a>
+              <a href="#support" onClick={closeMenu}>{t("Support")}</a>
+              <a href="#library" onClick={closeMenu}>{t("Educational Library")}</a>
             </div>
             <div className="oh-home-auth-links">
               <Link to="/login" onClick={closeMenu}>{t("Log in")}</Link>
@@ -61,6 +66,7 @@ export default function HomePage() {
           </nav>
 
           <LanguageSwitcher />
+          <ThemeSwitcher />
           <button
             type="button"
             className="oh-home-menu-toggle"
@@ -168,7 +174,35 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="oh-home-resources oh-home-section" aria-label={t("Learning resources")}>
+        <section className="oh-home-services oh-home-section" id="services">
+          <div className="oh-home-shell">
+            <header className="oh-home-section-heading">
+              <span className="oh-home-section-kicker">{t("Services")}</span>
+              <h2>{t("One workspace for the important parts of a case")}</h2>
+              <p>{t("Explore the tools currently available in the frontend and the workflows that are still being prepared.")}</p>
+            </header>
+            <div className="oh-home-service-grid">
+              <article className="oh-home-service-card">
+                <span className="oh-home-service-icon" aria-hidden="true">01</span>
+                <h3>{t("Case information")}</h3>
+                <p>{t("Organize patient details, the reason for the case, and relevant medical history.")}</p>
+              </article>
+              <article className="oh-home-service-card">
+                <span className="oh-home-service-icon" aria-hidden="true">02</span>
+                <h3>{t("Clinical attachments")}</h3>
+                <p>{t("Keep each image and radiograph category separate for clearer review.")}</p>
+              </article>
+              <article className="oh-home-service-card oh-home-service-card--planned">
+                <span className="oh-home-service-icon" aria-hidden="true">03</span>
+                <h3>{t("Consultation workflow")}</h3>
+                <p>{t("Consultation requests, payment, and consultant responses need their backend services before they can be enabled.")}</p>
+                <span className="oh-home-coming-soon">{t("In development")}</span>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="oh-home-resources oh-home-section" id="library" aria-label={t("Learning resources")}>
           <div className="oh-home-shell oh-home-resource-grid">
             <article className="oh-home-resource-card" id="blogs">
               <span className="oh-home-resource-icon" aria-hidden="true">Aa</span>
@@ -187,18 +221,53 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="oh-home-about oh-home-section" id="aboutUs">
+        <section className="oh-home-about oh-home-section" id="founder">
           <div className="oh-home-shell oh-home-about-inner">
             <div>
-              <span className="oh-home-section-kicker">{t("About OrthoHow")}</span>
-              <h2>{t("A more organized path from case details to clinical review.")}</h2>
+              <span className="oh-home-section-kicker">{t("About the Founder")}</span>
+              <h2>{t("Built around the clinical work, not the paperwork.")}</h2>
             </div>
             <div>
-              <p>{t("OrthoHow is a bilingual frontend workspace for organizing dental case information and attachments.")}</p>
+              <p>{t("OrthoHow is being shaped as a bilingual workspace for dental professionals to organize case information and supporting files.")}</p>
+              <p className="oh-home-founder-note">{t("Founder profile details will be added when confirmed.")}</p>
               <Link className="oh-home-text-link" to="/register">
-                {t("Create an account to explore the platform.")} <span aria-hidden="true">↗</span>
+                {t("Create your account")} <span aria-hidden="true">↗</span>
               </Link>
             </div>
+          </div>
+        </section>
+
+        <section className="oh-home-faq oh-home-section" id="faq">
+          <div className="oh-home-shell">
+            <header className="oh-home-section-heading">
+              <span className="oh-home-section-kicker">{t("FAQ")}</span>
+              <h2>{t("Frequently asked questions")}</h2>
+            </header>
+            <div className="oh-home-faq-list">
+              <details>
+                <summary>{t("Can I save a case without paying?")}</summary>
+                <p>{t("Case drafts are intended to be free. Drafts currently stay in this browser; server-side case storage is not connected.")}</p>
+              </details>
+              <details>
+                <summary>{t("Are consultation requests and payments available?")}</summary>
+                <p>{t("Not yet. The payment provider, packages, and consultation API have not been configured, so no payment or request is simulated.")}</p>
+              </details>
+              <details>
+                <summary>{t("Are the educational resources ready?")}</summary>
+                <p>{t("The educational library is coming soon. The blog and course areas will be available when their content is ready.")}</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section className="oh-home-support oh-home-section" id="support">
+          <div className="oh-home-shell oh-home-support-card">
+            <div>
+              <span className="oh-home-section-kicker">{t("Support")}</span>
+              <h2>{t("Need help?")}</h2>
+              <p>{t("Support contact details have not been configured yet. No message can be sent from this page.")}</p>
+            </div>
+            <span className="oh-home-coming-soon">{t("Support channel coming soon")}</span>
           </div>
         </section>
       </main>
@@ -209,6 +278,9 @@ export default function HomePage() {
           <div className="oh-home-footer-links">
             <a href="#blogs">{t("Blogs")}</a>
             <a href="#courses">{t("Courses")}</a>
+            <a href="#services">{t("Services")}</a>
+            <a href="#faq">{t("FAQ")}</a>
+            <a href="#support">{t("Support")}</a>
             <Link to="/login">{t("Log in")}</Link>
             <Link to="/register">{t("Sign up")}</Link>
           </div>

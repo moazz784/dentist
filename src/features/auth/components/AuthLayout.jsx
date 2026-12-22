@@ -4,6 +4,7 @@ import { Tooth, ToothHero } from "./Tooth";
 import { S } from "../utils/strings";
 import { useLanguage } from "../../../i18n/LanguageContext";
 import LanguageSwitcher from "../../../i18n/LanguageSwitcher";
+import ThemeSwitcher from "../../../i18n/ThemeSwitcher";
 import "../styles/auth.css";
 
 export default function AuthLayout({ title, subtitle, panelTitle, panelText, align = "center", ring = false, back = false, children }) {
@@ -26,6 +27,7 @@ export default function AuthLayout({ title, subtitle, panelTitle, panelText, ali
         <div className="oh-card">
           <div className="oh-auth-tools">
             <LanguageSwitcher />
+            <ThemeSwitcher />
             {back && <Link className="oh-back" to="/login"><Icon name="back" size={18} className="oh-directional-icon" /> {t(S.forgot.back)}</Link>}
           </div>
           <header className={`oh-head oh-head--${align}`}>

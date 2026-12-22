@@ -12,6 +12,7 @@ import ConsultantHome from "../features/auth/pages/ConsultantHome";
 import DashboardSectionPage from "../features/auth/pages/DashboardSectionPage";
 import DentalUploadPage from "../features/uploads/pages/DentalUploadPage";
 import NewMedicalCasePage from "../features/cases/pages/NewMedicalCasePage";
+import DoctorCasesPage from "../features/cases/pages/DoctorCasesPage";
 import { ROLES, ROLE_HOME } from "../features/auth/utils/roles";
 
 /**
@@ -37,6 +38,8 @@ export function buildAuthRoutes({
       element={<ProtectedRoute>{dentalUpload}</ProtectedRoute>} />,
     <Route key="new-case" path="/new-case/*"
       element={<ProtectedRoute roles={[ROLES.DOCTOR, ROLES.CONSULTANT]}>{newMedicalCase}</ProtectedRoute>} />,
+    <Route key="doctor-cases" path="/doctor/cases"
+      element={<ProtectedRoute roles={[ROLES.DOCTOR]}><DoctorCasesPage /></ProtectedRoute>} />,
     <Route key="user-section" path="/account/:section"
       element={<ProtectedRoute roles={[ROLES.USER]}><DashboardSectionPage /></ProtectedRoute>} />,
     <Route key="doctor-section" path="/doctor/:section"

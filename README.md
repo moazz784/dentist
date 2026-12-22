@@ -31,14 +31,26 @@ backend upload endpoint or multipart contract; upload requests remain disabled u
 are supplied. See [docs/DENTAL_UPLOAD_BACKEND_REQUIREMENTS.md](./docs/DENTAL_UPLOAD_BACKEND_REQUIREMENTS.md).
 The backend-provided per-file limit can be set with `VITE_DENTAL_UPLOAD_MAX_FILE_SIZE_MB`.
 
-### New medical case
+### Medical case workspace
 
-Doctor and consultant accounts can open `/new-case` from the dashboard. The page keeps the patient
-name, case title, description, and Day 4 image/X-ray selections in a four-step draft and provides a
-review step before submission. The frontend repository has no case-creation API contract, so the
-page does not send data or show simulated success. See
-[docs/MEDICAL_CASE_BACKEND_REQUIREMENTS.md](./docs/MEDICAL_CASE_BACKEND_REQUIREMENTS.md) before
-connecting it to a backend.
+Doctor and consultant accounts can open `/new-case` to enter the patient name, case title, chief
+complaint, relevant medical history, and case description in a four-step workflow. It reuses the
+Day 4 upload component for separate facial-photo, intraoral-photo, panoramic X-ray, cephalometric
+X-ray, and additional-record categories. Users can review the form and attachments before any
+submission attempt.
+
+Text fields are autosaved as browser-local drafts and can be searched and reopened at `/doctor/cases`.
+The generated draft ID is local, not a server Case ID; selected files remain in memory and need to
+be selected again after a refresh. Case submission, required-file rules, consultant requests,
+payments, chat, treatment plans, and follow-ups are not connected to backend services. The related
+dashboard views explain these limitations and do not simulate transactions or success. See
+[docs/MEDICAL_CASE_BACKEND_REQUIREMENTS.md](./docs/MEDICAL_CASE_BACKEND_REQUIREMENTS.md) for the
+contracts required to enable the complete workflow.
+
+The public home page includes service, workflow, founder, FAQ, support, and educational-library
+sections. Founder and support details are intentionally not invented. Arabic/English text and
+right-to-left/left-to-right layout are supported, and the theme switcher stores the user's light or
+dark preference locally.
 
 Dashboard navigation links for appointments, patients, consultations, articles, and experts open
 searchable sample views. Profile and settings pages are also available; profile editing and account

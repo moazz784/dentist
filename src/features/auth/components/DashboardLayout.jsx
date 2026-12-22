@@ -7,6 +7,7 @@ import { ROLE_HOME, ROLES } from "../utils/roles";
 import { S } from "../utils/strings";
 import { useLanguage } from "../../../i18n/LanguageContext";
 import LanguageSwitcher from "../../../i18n/LanguageSwitcher";
+import ThemeSwitcher from "../../../i18n/ThemeSwitcher";
 import "../styles/auth.css";
 import "../styles/dashboard.css";
 
@@ -14,15 +15,26 @@ const NAV = {
   user: [["home", "Dashboard", ROLE_HOME[ROLES.USER]], ["user", "Profile", "/account/profile"], ["gear", "Settings", "/account/settings"]],
   doctor: [
     ["home", "Dashboard", ROLE_HOME[ROLES.DOCTOR]],
+    ["file", "Cases", "/doctor/cases"],
     ["calendar", "My Appointments", "/doctor/appointments"],
     ["people", "Patients", "/doctor/patients"],
-    ["chat", "Consultations", "/doctor/consultations"],
+    ["chat", "Consultation requests", "/doctor/consultations"],
+    ["file", "Request consultation", "/doctor/consultation-request"],
+    ["calendar", "Payments", "/doctor/payments"],
+    ["chat", "Case chat", "/doctor/chat"],
+    ["file", "Treatment plan", "/doctor/treatment-plan"],
+    ["check", "Follow-ups", "/doctor/follow-ups"],
     ["user", "Profile", "/doctor/profile"],
     ["gear", "Settings", "/doctor/settings"],
   ],
   consultant: [
     ["home", "Dashboard", ROLE_HOME[ROLES.CONSULTANT]],
-    ["chat", "Consultations", "/consultant/consultations"],
+    ["chat", "Pending requests", "/consultant/requests"],
+    ["file", "Case details", "/consultant/case-details"],
+    ["chat", "Case chat", "/consultant/chat"],
+    ["info", "Request more information", "/consultant/request-more-info"],
+    ["file", "Treatment plan editor", "/consultant/plan-editor"],
+    ["send", "Submit treatment plan", "/consultant/submit-plan"],
     ["file", "Articles", "/consultant/articles"],
     ["people", "Experts", "/consultant/experts"],
     ["user", "Profile", "/consultant/profile"],
@@ -67,6 +79,7 @@ export default function DashboardView({ role, tagline, stats = [], listTitle, ro
           </button>
           <label className="oh-search"><Icon name="search" size={18} /><input placeholder={t("Search...")} aria-label={t("Search...")} /></label>
           <Icon name="bell" className="oh-top-bell" />
+          <ThemeSwitcher />
           <LanguageSwitcher />
           <span className="oh-avatar" title={user?.fullName}>{initials(user?.fullName)}</span>
         </header>

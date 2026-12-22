@@ -26,6 +26,17 @@
 .workspace-setting-preview.is-compact .oh-row-item { padding: 5px 0; }
 .workspace-welcome-preview { margin-bottom: 5px; padding: 12px; border-radius: 9px; background: #e8f8f6; color: #073b63; }
 .oh-dash .oh-nav { text-decoration: none; }
+.workspace-workflow-card { display: flex; flex-direction: column; gap: 14px; }
+.workspace-workflow-status { display: flex; align-items: center; gap: 10px; color: #8a5a00; }
+.workspace-workflow-status strong { font-size: .95rem; }
+.workspace-workflow-note { margin: 0; color: #52677e; line-height: 1.65; }
+.workspace-workflow-list { display: grid; gap: 9px; margin: 0; padding-inline-start: 22px; color: #52677e; line-height: 1.6; }
+.workspace-workflow-action {
+  display: inline-flex; min-height: 44px; align-items: center; justify-content: center; align-self: flex-start;
+  padding: 0 15px; border: 1px solid #dce6ee; border-radius: 11px; color: #073b63; background: #fff;
+  font-size: .88rem; font-weight: 800; text-decoration: none;
+}
+.workspace-workflow-action:hover { background: #f3f7fb; }
 
 @media (max-width: 560px) {
   .workspace-heading { flex-direction: column; }

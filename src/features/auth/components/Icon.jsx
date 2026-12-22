@@ -26,6 +26,7 @@ const P = {
   upload: "M12 16V4M7 9l5-5 5 5M4 16v4h16v-4",
   trash: "M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3",
   close: "M18 6L6 18M6 6l12 12",
+  plus: "M12 5v14M5 12h14",
 };
 export default function Icon({ name, size = 20, ...rest }) {
   return (

@@ -1,0 +1,158 @@
+.oh-theme-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #d5e0e6;
+  border-radius: 10px;
+  color: #087f83;
+  background: #fff;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.oh-theme-button:hover { border-color: #087f83; background: #e8f8f6; }
+.oh-theme-button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.oh-theme-button:focus-visible { outline: 3px solid #43d5cf; outline-offset: 2px; }
+.oh-auth-tools .oh-theme-button { margin-inline-start: auto; }
+.workspace-theme-setting { justify-content: space-between; }
+
+html[data-theme="dark"] body { color: #e8f0f5; background: #0b1521; }
+html[data-theme="dark"] .oh-language-button,
+html[data-theme="dark"] .oh-theme-button { border-color: #355064; color: #86e5de; background: #142a3b; }
+html[data-theme="dark"] .oh-language-button:hover,
+html[data-theme="dark"] .oh-theme-button:hover { border-color: #43d5cf; background: #1b3d4d; }
+
+html[data-theme="dark"] .oh-home { color: #e8f0f5; background: #0b1521; }
+html[data-theme="dark"] .oh-home-header { border-color: #23394a; background: rgba(11,25,38,.96); }
+html[data-theme="dark"] .oh-home-logo strong { color: #f2f7fa; }
+html[data-theme="dark"] .oh-home-logo small { color: #a9bfce; }
+html[data-theme="dark"] .oh-home-logo-mark { background: #18394a; }
+html[data-theme="dark"] .oh-home-nav a { color: #d3e2ea; }
+html[data-theme="dark"] .oh-home-nav a:hover,
+html[data-theme="dark"] .oh-home-nav a:focus-visible { color: #70e1d9; }
+html[data-theme="dark"] .oh-home-auth-links .oh-home-nav-signup { color: #fff; background: #087f83; }
+html[data-theme="dark"] .oh-home-how,
+html[data-theme="dark"] .oh-home-about,
+html[data-theme="dark"] .oh-home-support { background: #0b1521; }
+html[data-theme="dark"] .oh-home-section-heading h2,
+html[data-theme="dark"] .oh-home-about h2,
+html[data-theme="dark"] .oh-home-support-card h2,
+html[data-theme="dark"] .oh-home-service-card h3 { color: #eff6f9; }
+html[data-theme="dark"] .oh-home-section-heading p,
+html[data-theme="dark"] .oh-home-about p,
+html[data-theme="dark"] .oh-home-support-card p,
+html[data-theme="dark"] .oh-home-service-card p { color: #adc0cd; }
+html[data-theme="dark"] .oh-home-step-card,
+html[data-theme="dark"] .oh-home-service-card,
+html[data-theme="dark"] .oh-home-faq-list details { border-color: #294254; background: #122637; }
+html[data-theme="dark"] .oh-home-step-card h3,
+html[data-theme="dark"] .oh-home-faq-list summary { color: #eaf3f7; }
+html[data-theme="dark"] .oh-home-step-card p,
+html[data-theme="dark"] .oh-home-faq-list details p { color: #adc0cd; }
+html[data-theme="dark"] .oh-home-resources,
+html[data-theme="dark"] .oh-home-faq { background: #0e1e2c; }
+html[data-theme="dark"] .oh-home-resource-card:not(.oh-home-resource-card--teal) { border-color: #294254; background: #122637; }
+html[data-theme="dark"] .oh-home-resource-card h2 { color: #f1f7fa; }
+html[data-theme="dark"] .oh-home-resource-card p { color: #adc0cd; }
+html[data-theme="dark"] .oh-home-coming-soon { color: #c9dce6; background: #20394a; }
+html[data-theme="dark"] .oh-home-support-card { background: #122b3b; }
+html[data-theme="dark"] .oh-home-nav.is-open { border-color: #294254; }
+html[data-theme="dark"] .oh-home-nav-links a:hover { background: #183546; }
+html[data-theme="dark"] .oh-home-auth-links { border-color: #294254; }
+html[data-theme="dark"] .oh-home-menu-toggle { border-color: #355064; background: #142a3b; }
+html[data-theme="dark"] .oh-home-menu-toggle span { background: #dceaf1; }
+
+html[data-theme="dark"] .oh-auth { --oh-text: #e8f0f5; --oh-muted: #a9bfce; --oh-line: #2a4356; --oh-field: #13293a; --oh-mint: #173a3e; }
+html[data-theme="dark"] .oh-auth .oh-main { background: #0d1d2b; }
+html[data-theme="dark"] .oh-auth .oh-head h1,
+html[data-theme="dark"] .oh-auth .oh-card { color: #e8f0f5; }
+html[data-theme="dark"] .oh-auth .oh-subtitle { color: #a9bfce; }
+html[data-theme="dark"] .oh-auth .oh-watermark { stroke: #284458; }
+html[data-theme="dark"] .oh-auth .oh-main::before { opacity: .14; }
+html[data-theme="dark"] .oh-auth .oh-field input,
+html[data-theme="dark"] .oh-auth .oh-google { border-color: #2a4356; color: #e8f0f5; background: #13293a; }
+html[data-theme="dark"] .oh-auth .oh-field input::placeholder { color: #a9bfce; }
+html[data-theme="dark"] .oh-auth .oh-google:hover { background: #1a3548; }
+html[data-theme="dark"] .oh-auth .oh-check-inline { color: #d0e0e8; }
+html[data-theme="dark"] .oh-auth .oh-auth-tools .oh-back { color: #e8f0f5; background: #172f42; }
+
+html[data-theme="dark"] .oh-dash { --oh-text: #e8f0f5; --oh-muted: #a9bfce; --oh-line: #2a4356; --oh-field: #13293a; --oh-mint: #173a3e; color: #e8f0f5; background: #0b1521; }
+html[data-theme="dark"] .oh-dash--dental { color: #e8f0f5; background: #0b1521; }
+html[data-theme="dark"] .oh-dash .oh-top,
+html[data-theme="dark"] .oh-dash .oh-list,
+html[data-theme="dark"] .oh-dash .oh-stat,
+html[data-theme="dark"] .workspace-card,
+html[data-theme="dark"] .case-form-card,
+html[data-theme="dark"] .case-review-card,
+html[data-theme="dark"] .dental-upload-card { border-color: #294254; background: #122637; }
+html[data-theme="dark"] .oh-dash .oh-top { border-color: #294254; }
+html[data-theme="dark"] .oh-dash .oh-search,
+html[data-theme="dark"] .workspace-search,
+html[data-theme="dark"] .workspace-details div,
+html[data-theme="dark"] .workspace-setting-preview,
+html[data-theme="dark"] .case-stepper,
+html[data-theme="dark"] .case-step-number,
+html[data-theme="dark"] .case-textarea-field textarea,
+html[data-theme="dark"] .dental-dropzone,
+html[data-theme="dark"] .dental-file-item { border-color: #294254; color: #d2e0e8; background: #0e1e2c; }
+html[data-theme="dark"] .oh-dash .oh-search input,
+html[data-theme="dark"] .workspace-search input,
+html[data-theme="dark"] .workspace-setting strong,
+html[data-theme="dark"] .workspace-details dd,
+html[data-theme="dark"] .workspace-card h3,
+html[data-theme="dark"] .workspace-heading h2,
+html[data-theme="dark"] .case-page-heading h2,
+html[data-theme="dark"] .case-section-heading h3,
+html[data-theme="dark"] .case-textarea-field,
+html[data-theme="dark"] .case-review-card h3,
+html[data-theme="dark"] .case-review-card h4,
+html[data-theme="dark"] .dental-page-heading h2,
+html[data-theme="dark"] .dental-upload-card-header h3,
+html[data-theme="dark"] .dental-dropzone strong,
+html[data-theme="dark"] .dental-selected-heading h4,
+html[data-theme="dark"] .dental-file-meta strong,
+html[data-theme="dark"] .dental-preview-header h2 { color: #e8f0f5; }
+html[data-theme="dark"] .oh-dash .oh-row-item,
+html[data-theme="dark"] .workspace-heading p,
+html[data-theme="dark"] .workspace-note,
+html[data-theme="dark"] .workspace-setting small,
+html[data-theme="dark"] .workspace-empty,
+html[data-theme="dark"] .dental-page-heading p,
+html[data-theme="dark"] .dental-upload-card-header p,
+html[data-theme="dark"] .dental-file-guidance,
+html[data-theme="dark"] .dental-file-meta span,
+html[data-theme="dark"] .case-page-heading p,
+html[data-theme="dark"] .case-section-heading p,
+html[data-theme="dark"] .case-review-card p,
+html[data-theme="dark"] .case-review-files li > span,
+html[data-theme="dark"] .dental-preview-header p { color: #a9bfce; }
+html[data-theme="dark"] .oh-dash .oh-welcome { background: linear-gradient(110deg,#14394a,#19334b); }
+html[data-theme="dark"] .oh-dash .oh-row-item { border-color: #294254; }
+html[data-theme="dark"] .workspace-setting { border-color: #294254; }
+html[data-theme="dark"] .workspace-welcome-preview { color: #d9f4f1; background: #173a3e; }
+html[data-theme="dark"] .workspace-workflow-note,
+html[data-theme="dark"] .workspace-workflow-list { color: #adc0cd; }
+html[data-theme="dark"] .workspace-workflow-status { color: #ffd27a; }
+html[data-theme="dark"] .workspace-workflow-action { border-color: #355064; color: #d3e2ea; background: #172f42; }
+html[data-theme="dark"] .workspace-workflow-action:hover { background: #1d4050; }
+html[data-theme="dark"] .case-step.is-active,
+html[data-theme="dark"] .case-text-button { color: #75e1d9; background: #173a3e; }
+html[data-theme="dark"] .case-step.is-complete { color: #b6d6e5; }
+html[data-theme="dark"] .case-button--secondary,
+html[data-theme="dark"] .dental-button--secondary { border-color: #355064; color: #cde0e9; background: #172f42; }
+html[data-theme="dark"] .dental-button--secondary:hover:not(:disabled) { background: #1d4050; }
+html[data-theme="dark"] .dental-file-preview { background: #183849; }
+html[data-theme="dark"] .dental-preview-modal { background: #122637; }
+html[data-theme="dark"] .dental-preview-header { border-color: #294254; }
+html[data-theme="dark"] .case-local-id > span,
+html[data-theme="dark"] .case-local-id code { color: #adc0cd; }
+html[data-theme="dark"] .case-local-note { border-color: #2a535c; color: #b7d8d8; background: #15323d; }
+
+@media (max-width: 560px) {
+  .oh-auth-tools .oh-theme-button { margin-inline-start: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oh-theme-button { transition: none; }
+}
