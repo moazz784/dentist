@@ -85,6 +85,23 @@ npm test             # Unit tests
 npm run build
 ```
 
+### GitHub Pages deployment
+
+The workflow in `.github/workflows/deploy.yml` builds and publishes `dist` for the
+`https://moazz784.github.io/dentist/` project site. It also publishes `404.html` so
+React Router routes continue to load when opened directly or refreshed.
+For the first deployment, set **Settings → Pages → Build and deployment → Source**
+to **GitHub Actions**.
+
+The workflow defaults to `VITE_USE_MOCK=true`, which enables the existing demo
+authentication without a deployed API. To use a real API, set the repository Actions
+variables `VITE_USE_MOCK=false` and `VITE_API_BASE_URL` to the public API URL; that
+backend must allow requests from the GitHub Pages origin. `VITE_PROXY_TARGET` is only
+used by the local Vite development proxy. `VITE_DENTAL_UPLOAD_MAX_FILE_SIZE_MB` is
+optional and should only be set to a limit confirmed by the backend. Dental image upload
+and medical-case submission still require backend endpoints that this frontend does not
+contain. No `.env` file or secrets are needed for the mock deployment.
+
 ### تجربة من غير Backend (Mock)
 حط `VITE_USE_MOCK=true` في `.env` وشغّل `npm run dev`. الإيميلات دي بتعمل كل حالة:
 
